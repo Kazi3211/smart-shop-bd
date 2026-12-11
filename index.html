@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#d9468f">
+  <meta name="description" content="Smart Shop BD — আপনার অনলাইন বুটিক শপ">
+  <title>Smart Shop BD</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">S</span><span id="shopTitle">Smart Shop BD<small>আপনার অনলাইন শপ</small></span></a>
+  <div class="head-actions"><button class="icon-btn" id="cartOpen" aria-label="কার্ট">🛒 <b id="cartCount">0</b></button><button class="menu-btn" id="adminOpen">Admin</button></div>
+</header>
+<section class="hero">
+  <div><p class="eyebrow">WELCOME TO OUR STORE</p><h1>পছন্দের পণ্য<br><em>এখন হাতের মুঠোয়</em></h1><p>পছন্দ করুন, কার্টে যোগ করুন, WhatsApp-এ অর্ডার দিন।</p><a class="primary-btn" href="#products">কেনাকাটা শুরু করুন</a></div>
+  <div class="hero-art"><span>NEW</span><div class="bag">🛍️</div><b>STYLE<br>YOUR DAY</b></div>
+</section>
+<main>
+  <section class="toolbar" id="products"><div><p class="eyebrow">OUR COLLECTION</p><h2>জনপ্রিয় পণ্য</h2></div><input id="search" type="search" placeholder="পণ্য খুঁজুন..."></section>
+  <div id="productGrid" class="product-grid"></div>
+  <p id="emptyState" class="empty hidden">এখনো কোনো পণ্য যোগ করা হয়নি। Admin থেকে পণ্য যোগ করুন।</p>
+</main>
+<footer><b id="footerShop">Smart Shop BD</b><p>অর্ডার ও পণ্যের তথ্য জানতে WhatsApp-এ যোগাযোগ করুন।</p><a href="privacy.html">Privacy Policy</a><p class="copyright">© <span id="year"></span> Smart Shop BD</p></footer>
+
+<dialog id="cartDialog"><div class="dialog-head"><h2>আপনার কার্ট</h2><button class="close" data-close="cartDialog">✕</button></div><div id="cartItems"></div><div class="cart-total">মোট: ৳<b id="cartTotal">0</b></div><button class="primary-btn full" id="checkout">WhatsApp-এ অর্ডার করুন</button></dialog>
+
+<dialog id="adminDialog"><div class="dialog-head"><h2>Admin Panel</h2><button class="close" data-close="adminDialog">✕</button></div>
+  <div id="loginArea"><p>পণ্য ও দোকানের তথ্য পরিচালনা করতে PIN দিন।</p><input id="adminPin" type="password" placeholder="Admin PIN"><button class="primary-btn full" id="loginBtn">লগইন</button><small>ডিফল্ট PIN: 1234 (প্রথম লগইনের পর পরিবর্তন করুন)</small></div>
+  <div id="adminArea" class="hidden">
+    <h3>দোকানের সেটিংস</h3><label>দোকানের নাম<input id="shopNameInput"></label><label>WhatsApp নম্বর (দেশের কোডসহ, যেমন 8801XXXXXXXXX)<input id="whatsappInput" placeholder="8801XXXXXXXXX"></label><label>নতুন Admin PIN<input id="newPinInput" type="password" placeholder="কমপক্ষে ৪ সংখ্যা"></label><button class="secondary-btn full" id="saveSettings">সেটিংস সংরক্ষণ</button>
+    <hr><h3>নতুন পণ্য যোগ করুন</h3><label>পণ্যের নাম<input id="pName" placeholder="যেমন: কটন থ্রি-পিস"></label><label>দাম (৳)<input id="pPrice" type="number" min="0" placeholder="1200"></label><label>ছবির URL (ঐচ্ছিক)<input id="pImage" placeholder="https://..."></label><label>বিবরণ<input id="pDesc" placeholder="সাইজ, কালার ইত্যাদি"></label><button class="primary-btn full" id="addProduct">পণ্য যোগ করুন</button>
+    <h3>পণ্য তালিকা</h3><div id="adminProducts"></div>
+    <button class="danger-btn full" id="exportData">ডেটা ব্যাকআপ ডাউনলোড</button>
+  </div>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
